@@ -20,7 +20,8 @@ rohit-website/
 │   └── style.css       ← All styles
 ├── js/
 │   ├── main.js         ← Animations & interactions
-│   └── gallery.js      ← Photo viewer on the Gallery page
+│   ├── gallery.js      ← Photo viewer on the Gallery page
+│   └── visitors.js     ← Visitor counter (GoatCounter)
 ├── files/
 │   └── aepshep-2026-poster.pdf   ← Downloadable poster
 └── images/
@@ -85,6 +86,17 @@ All content is in plain HTML — you can edit it directly:
 - **New talk?** Add a `.timeline-item` in `talks.html`
 - **Change a photo caption?** In `gallery.html`, each photo is an `<a class="photo">` block. Edit the
   text in its `data-caption="…"` (shown in the photo viewer) and in its `photo-caption` span (shown on hover).
+
+---
+
+## 📈 Visitor Statistics
+
+Visits are counted with [GoatCounter](https://www.goatcounter.com) (free for personal sites, no cookies).
+- **Full statistics:** log in at https://rohitagarwala.goatcounter.com
+- **Footer number:** shows the total visitors once "Allow adding visitor counts on your website" is
+  switched on in GoatCounter's settings.
+- **Skip your own visits:** open https://rohitagarwala.github.io/#toggle-goatcounter once in each browser you use.
+- **Changing the GoatCounter code:** edit the `SITE` line at the top of `js/visitors.js`.
 
 ---
 

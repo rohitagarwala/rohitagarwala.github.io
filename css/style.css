@@ -498,6 +498,9 @@ footer .footer-inner { display: flex; justify-content: space-between; align-item
   color: var(--gold); opacity: 0.15; line-height: 1; text-align: right;
 }
 
+/* ── Footer visitor count ── */
+.visitor-number { color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; }
+
 /* ── Keyboard focus ── */
 a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
@@ -682,6 +685,7 @@ body.viewer-open { overflow: hidden; }
   .viewer-figure { padding: 4rem 0.75rem 5.5rem; }
   .viewer-img { max-height: calc(100vh - 13rem); max-height: calc(100dvh - 13rem); }
   .kohli-photo { float: none; width: 100%; max-width: 360px; margin: 0 auto 1.5rem; }
+  footer .footer-inner { flex-direction: column; gap: 0.6rem; }  /* one centred line per item */
   .highlight-body { padding: 1.5rem; }
   .viewer-prev, .viewer-next { position: absolute; bottom: 1.25rem; }
   .viewer-prev { left: 1.25rem; }
