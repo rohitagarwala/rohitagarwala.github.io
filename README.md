@@ -26,8 +26,10 @@ rohit-website/
 └── images/
     ├── hobbies/                  ← Photos used on the Hobbies page
     └── gallery/
-        ├── aepshep-2026/         ← One folder per event: full-size photos…
+        ├── pane-2026/            ← One folder per event: full-size photos…
         │   └── thumbs/           ← …and smaller copies for the photo grid
+        ├── aepshep-2026/
+        │   └── thumbs/
         └── emmi-2026/
             └── thumbs/
 ```

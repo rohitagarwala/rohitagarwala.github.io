@@ -542,6 +542,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 .photo-rows { --row: 300px; display: flex; flex-wrap: wrap; gap: 10px; }
 .photo-rows::after { content: ''; flex-grow: 10000; }  /* stops the last row from stretching */
 .photo-rows .photo { flex-grow: calc(var(--ar) * 100); flex-basis: calc(var(--ar) * var(--row)); }
+.photo-rows.rows-short { --row: 230px; }  /* a small set: lets four photos share one row on wide screens */
 .photo-caption {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 2.8rem 1rem 0.85rem;
   background: linear-gradient(transparent, rgba(7, 7, 15, 0.88));
@@ -607,6 +608,26 @@ body.viewer-open { overflow: hidden; }
 .highlight-body p { max-width: 56ch; }
 .highlight-links { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: auto; padding-top: 0.4rem; }
 
+/* The newest highlight spans the full width: photo on the left, text on the right */
+.highlight-lead { grid-column: 1 / -1; flex-direction: row; }
+.highlight-lead .highlight-photo { position: relative; flex: 0 0 42%; min-height: 380px; }
+.highlight-lead .highlight-photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  aspect-ratio: auto; object-fit: cover; object-position: 50% 30%;
+}
+.highlight-lead .highlight-body { padding: 2.5rem 2.8rem; justify-content: center; }
+.highlight-lead .highlight-body h3 { font-size: clamp(1.45rem, 2.4vw, 1.85rem); }
+.highlight-lead .highlight-links { margin-top: 0.6rem; }
+
+/* Gallery: a second block in an event, with a portrait figure (e.g. a book cover) beside a short note */
+.event-aside {
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 3rem; align-items: center; margin-bottom: 3.5rem;
+}
+.event-aside .portrait-figure { max-width: 340px; }
+.event-aside h3 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); margin-bottom: 1rem; }
+.event-aside p { max-width: 62ch; }
+
 /* Gallery: links to each event on the page */
 .event-index { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin-top: 1.8rem; }
 .event-index a {
@@ -646,11 +667,17 @@ body.viewer-open { overflow: hidden; }
   .contact-grid { grid-template-columns: 1fr; }
   .hobby-feature { grid-template-columns: 1fr; }
   .event-intro { grid-template-columns: 1fr; gap: 2rem; }
+  .event-aside { grid-template-columns: 1fr; gap: 2rem; }
+  .event-aside .feature-figure { order: 2; }  /* on small screens the note comes first, then the cover */
+  .highlight-lead { flex-direction: column; }
+  .highlight-lead .highlight-photo { flex: none; min-height: 0; }
+  .highlight-lead .highlight-photo img { position: static; height: auto; aspect-ratio: 3 / 2; object-position: 50% 34%; }
+  .highlight-lead .highlight-body { padding: 1.8rem 2rem 2rem; }
   .photo-rows { --row: 240px; }
 }
 @media (max-width: 640px) {
   /* row height scaled to the screen so a row holds two portraits, or one portrait and one landscape */
-  .photo-rows { --row: calc(46vw - 21px); gap: 6px; }
+  .photo-rows, .photo-rows.rows-short { --row: calc(46vw - 21px); gap: 6px; }
   .viewer { grid-template-columns: 0 minmax(0, 1fr) 0; }
   .viewer-figure { padding: 4rem 0.75rem 5.5rem; }
   .viewer-img { max-height: calc(100vh - 13rem); max-height: calc(100dvh - 13rem); }
